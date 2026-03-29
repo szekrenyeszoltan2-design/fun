@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legyen Ön is Milliomos!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Főképernyő -->
+    <div id="screen-start" class="screen active">
+      <div class="logo">
+        <div class="logo-ring">
+          <span>?</span>
+        </div>
+        <h1>Legyen Ön is<br/><span class="gold">Milliomos!</span></h1>
+      </div>
+      <button id="btn-start" class="btn-primary">Játék indítása</button>
+      <p class="subtitle">15 kérdés · 3 segítség · 1 000 000 Ft</p>
+    </div>
+
+    <!-- Játékképernyő -->
+    <div id="screen-game" class="screen">
+      <div class="game-layout">
+
+        <!-- Bal oldal: kérdés és válaszok -->
+        <div class="game-main">
+          <div class="lifelines-bar">
+            <button class="lifeline" id="ll-5050" title="50:50">
+              <span class="ll-icon">½</span>
+              <span class="ll-label">50:50</span>
+            </button>
+            <button class="lifeline" id="ll-phone" title="Telefonos segítség">
+              <span class="ll-icon">📞</span>
+              <span class="ll-label">Telefon</span>
+            </button>
+            <button class="lifeline" id="ll-audience" title="Közönség segítség">
+              <span class="ll-icon">👥</span>
+              <span class="ll-label">Közönség</span>
+            </button>
+          </div>
+
+          <div class="question-box">
+            <div class="question-number" id="question-number">1. kérdés</div>
+            <div class="question-text" id="question-text"></div>
+          </div>
+
+          <div class="answers-grid" id="answers-grid">
+            <button class="answer-btn" data-index="0"><span class="answer-letter">A</span><span class="answer-text"></span></button>
+            <button class="answer-btn" data-index="1"><span class="answer-letter">B</span><span class="answer-text"></span></button>
+            <button class="answer-btn" data-index="2"><span class="answer-letter">C</span><span class="answer-text"></span></button>
+            <button class="answer-btn" data-index="3"><span class="answer-letter">D</span><span class="answer-text"></span></button>
+          </div>
+
+          <!-- Telefonos segítség panel -->
+          <div id="phone-panel" class="help-panel hidden">
+            <div class="help-panel-inner">
+              <h3>📞 Telefonos segítség</h3>
+              <p id="phone-text"></p>
+              <button class="btn-close" onclick="closePanel('phone-panel')">Bezárás</button>
+            </div>
+          </div>
+
+          <!-- Közönség szavazás panel -->
+          <div id="audience-panel" class="help-panel hidden">
+            <div class="help-panel-inner">
+              <h3>👥 Közönség szavazása</h3>
+              <div id="audience-bars"></div>
+              <button class="btn-close" onclick="closePanel('audience-panel')">Bezárás</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jobb oldal: nyereménylista -->
+        <div class="prize-ladder">
+          <ul id="prize-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eredmény képernyő -->
+    <div id="screen-result" class="screen">
+      <div class="result-box">
+        <div id="result-icon" class="result-icon"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-prize" class="result-prize"></p>
+        <p id="result-correct" class="result-correct hidden"></p>
+        <button id="btn-restart" class="btn-primary">Újra játszom</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
